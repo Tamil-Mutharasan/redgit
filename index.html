@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>redgit — Client-Side GitHub Context Extractor</title>
+    <meta
+      name="description"
+      content="Zero server. Zero LLM middleman. Sweep any public GitHub profile or repository directly in your browser to strip HTML bloat, redact leaked secrets, and distill clean Markdown context."
+    />
+    <meta name="theme-color" content="#0A0607" />
+
+    <!-- Inline Minimal Crimson & Obsidian SVG Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0607'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23EF4444' stroke-width='2.5' stroke-opacity='0.65'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='32' letter-spacing='-1'%3E%3Ctspan fill='%23EF4444'%3Er%3C/tspan%3E%3Ctspan fill='%23FFFFFF'%3Eg%3C/tspan%3E%3C/text%3E%3C/svg%3E"
+    />
+
+    <!-- Open Graph / LinkedIn Launch Meta -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="redgit" />
+    <meta property="og:url" content="https://redgit.vercel.app" />
+    <meta property="og:title" content="redgit — Client-Side GitHub Context Extractor" />
+    <meta
+      property="og:description"
+      content="Zero server. Zero credentials. Sweep any public GitHub profile or repo in your browser — file trees, manifests, secret scrubbing, and code skeletons in milliseconds."
+    />
+
+    <!-- Twitter Card Meta -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="redgit — Client-Side GitHub Context Extractor" />
+    <meta
+      name="twitter:description"
+      content="Zero server. Zero credentials. Sweep any public GitHub profile or repo directly in your browser into clean LLM-ready Markdown context."
+    />
+
+    <!-- Preconnect & Google Fonts (Anton, Cormorant Garamond, Inter, JetBrains Mono, Space Grotesk) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@700&display=swap"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
