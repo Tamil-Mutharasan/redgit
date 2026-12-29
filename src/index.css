@@ -1412,9 +1412,11 @@ body,
     white-space: nowrap;
   }
   .hare-tada-pop {
-    top: 12%;
+    top: -10px;
     left: 50%;
-    transform: translateX(-50%);
+    white-space: nowrap;
+    transform-origin: center center;
+    animation: rgTaDaPopMobile 1350ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   .rg-side-rail { display: none; }
   .rg-tagline { display: none; }
@@ -1428,6 +1430,58 @@ body,
   .rg-output {
     min-height: 360px;
     overflow-x: auto;
+  }
+}
+
+/* Narrow mobile & in-app browsers (<=767px, e.g., Instagram WebView) */
+@media (max-width: 767px) {
+  .rg-hero::after {
+    height: 52px;
+  }
+  .rg-hero-right {
+    position: relative;
+    z-index: 2;
+    margin: 10px 0 20px;
+    padding-top: 58px;
+    padding-bottom: 6px;
+  }
+  .hare-hero-slot {
+    width: min(76vw, 290px);
+    aspect-ratio: 1 / 1;
+  }
+  .hare-status-pill {
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.62rem;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+  .hare-tada-pop {
+    top: -48px;
+    left: 50%;
+    font-size: clamp(1.35rem, 6.2vw, 1.9rem);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    animation: rgTaDaPopMobile 1350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .hare-dock-wrapper.phase-corner .hare-status-pill,
+  .hare-dock-wrapper.phase-jumping-out .hare-status-pill,
+  .hare-dock-wrapper.phase-jumping-back .hare-status-pill {
+    top: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.58rem;
+    padding: 4px 9px;
+    white-space: nowrap;
+  }
+  .hare-dock-wrapper.phase-corner .hare-tada-pop,
+  .hare-dock-wrapper.phase-jumping-out .hare-tada-pop,
+  .hare-dock-wrapper.phase-jumping-back .hare-tada-pop {
+    top: -36px;
+    left: 50%;
+    font-size: clamp(1.2rem, 5.4vw, 1.6rem);
+    white-space: nowrap;
   }
 }
 
@@ -1542,22 +1596,24 @@ body,
   }
 
   .rg-hero-right {
-    margin: -6px -16px -6px;
-    opacity: 0.92;
+    margin: 8px 0 18px;
+    padding-top: 58px;
+    padding-bottom: 6px;
+    opacity: 0.96;
   }
   .hare-hero-slot {
-    width: min(84vw, 310px);
+    width: min(78vw, 290px);
     aspect-ratio: 1 / 1;
   }
   .hare-status-pill {
-    top: 8px;
+    top: -4px;
     font-size: 0.62rem;
     padding: 4px 10px;
   }
   .hare-dock-wrapper.phase-corner .hare-status-pill,
   .hare-dock-wrapper.phase-jumping-out .hare-status-pill,
   .hare-dock-wrapper.phase-jumping-back .hare-status-pill {
-    top: 4%;
+    top: 2px;
     left: 50%;
     transform: translateX(-50%);
     font-size: 0.58rem;
@@ -1677,6 +1733,13 @@ body,
     width: 100%;
     margin-left: 0;
   }
+}
+
+@keyframes rgTaDaPopMobile {
+  0% { opacity: 0; transform: translate3d(-50%, 10px, 0) scale(0.78) rotate(-4deg); }
+  22% { opacity: 1; transform: translate3d(-50%, -2px, 0) scale(1.06) rotate(-2deg); }
+  72% { opacity: 1; transform: translate3d(-50%, -4px, 0) scale(1) rotate(-2deg); }
+  100% { opacity: 0; transform: translate3d(-50%, -14px, 0) scale(0.94) rotate(-2deg); }
 }
 
 @keyframes rgRageBannerFlowMobile {
