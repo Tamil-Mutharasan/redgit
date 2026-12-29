@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="redgit — Extract Pure Context. Zero server, zero tokens, 100% client-side GitHub context extractor.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="redgit — Extract Pure Context. Zero server, zero tokens, 100% client-side GitHub context extractor featuring the wild Agouti Rabbit mascot.">
   <defs>
-    <radialGradient id="crimsonSpot" cx="76%" cy="46%" r="58%">
-      <stop offset="0%" stop-color="#8B0911" stop-opacity="0.92"/>
-      <stop offset="36%" stop-color="#4D0307" stop-opacity="0.88"/>
+    <radialGradient id="crimsonSpot" cx="78%" cy="48%" r="54%">
+      <stop offset="0%" stop-color="#8B0911" stop-opacity="0.94"/>
+      <stop offset="38%" stop-color="#4D0307" stop-opacity="0.88"/>
       <stop offset="72%" stop-color="#1D0204" stop-opacity="0.96"/>
       <stop offset="100%" stop-color="#0A0607" stop-opacity="1"/>
     </radialGradient>
@@ -10,32 +10,140 @@
       <stop offset="0%" stop-color="#EF4444" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#0A0607" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="orbGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.34"/>
-      <stop offset="60%" stop-color="#DC2626" stop-opacity="0.08"/>
+    <radialGradient id="rabbitHalo" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.32"/>
+      <stop offset="56%" stop-color="#991B1B" stop-opacity="0.14"/>
       <stop offset="100%" stop-color="#0A0607" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#EF4444" stop-opacity="0.45"/>
       <stop offset="50%" stop-color="#3B1218" stop-opacity="0.8"/>
-      <stop offset="100%" stop-color="#EF4444" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#EF4444" stop-opacity="0.38"/>
     </linearGradient>
     <linearGradient id="bottomFade" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#0A0607" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#0A0607" stop-opacity="0.65"/>
+      <stop offset="68%" stop-color="#0A0607" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#0A0607" stop-opacity="0.95"/>
     </linearGradient>
     <linearGradient id="pureAccent" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#EF4444"/>
       <stop offset="100%" stop-color="#F87171"/>
     </linearGradient>
+
+    <!-- Wild Agouti Rabbit Fur Gradients (inspired by WildAgoutiRabbit canvas palette) -->
+    <linearGradient id="backEarGrad" x1="10%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#1E1714"/>
+      <stop offset="22%" stop-color="#6E5D4E"/>
+      <stop offset="65%" stop-color="#877461"/>
+      <stop offset="100%" stop-color="#4A3C31"/>
+    </linearGradient>
+    <linearGradient id="frontEarGrad" x1="10%" y1="95%" x2="90%" y2="5%">
+      <stop offset="0%" stop-color="#6E5B4B"/>
+      <stop offset="44%" stop-color="#9B8672"/>
+      <stop offset="82%" stop-color="#B9A590"/>
+      <stop offset="100%" stop-color="#221B18"/>
+    </linearGradient>
+    <linearGradient id="innerEarGrad" x1="12%" y1="92%" x2="85%" y2="8%">
+      <stop offset="0%" stop-color="#7A3E3A" stop-opacity="0.92"/>
+      <stop offset="48%" stop-color="#C4867A" stop-opacity="0.88"/>
+      <stop offset="85%" stop-color="#DAA292" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#88564E" stop-opacity="0.4"/>
+    </linearGradient>
+    <radialGradient id="bodyFur" cx="38%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#A68D75"/>
+      <stop offset="38%" stop-color="#7B6653"/>
+      <stop offset="72%" stop-color="#4D3D31"/>
+      <stop offset="100%" stop-color="#241914"/>
+    </radialGradient>
+    <radialGradient id="napeWarm" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#BC8A5A" stop-opacity="0.74"/>
+      <stop offset="100%" stop-color="#946A44" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bellyCream" cx="42%" cy="55%" r="58%">
+      <stop offset="0%" stop-color="#EFE4D6" stop-opacity="0.72"/>
+      <stop offset="56%" stop-color="#C4B6A4" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#C4B6A4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="headFur" cx="40%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#AF9377"/>
+      <stop offset="44%" stop-color="#846F5B"/>
+      <stop offset="78%" stop-color="#564639"/>
+      <stop offset="100%" stop-color="#2A1F18"/>
+    </radialGradient>
+    <radialGradient id="muzzleWarm" cx="45%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#C2956A" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#9A724E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="chinCream" cx="45%" cy="58%" r="58%">
+      <stop offset="0%" stop-color="#F2EAE0" stop-opacity="0.86"/>
+      <stop offset="60%" stop-color="#D6CABA" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#D6CABA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="eyeRing" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2A1C16" stop-opacity="0.4"/>
+      <stop offset="62%" stop-color="#E4D6C2" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#E4D6C2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="eyeIris" cx="46%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#040202"/>
+      <stop offset="56%" stop-color="#140A08"/>
+      <stop offset="84%" stop-color="#5E361E"/>
+      <stop offset="100%" stop-color="#0B0504"/>
+    </radialGradient>
+    <linearGradient id="crimsonRim" x1="15%" y1="0%" x2="95%" y2="100%">
+      <stop offset="0%" stop-color="#F87171" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#EF4444" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#DC2626" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="whiskerFadeL" x1="100%" y1="50%" x2="0%" y2="50%">
+      <stop offset="0%" stop-color="#FAF4EC" stop-opacity="0.85"/>
+      <stop offset="58%" stop-color="#FAF4EC" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FAF4EC" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="whiskerFadeR" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#FAF4EC" stop-opacity="0.76"/>
+      <stop offset="62%" stop-color="#FAF4EC" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FAF4EC" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Smooth Bottom Feather Mask so Rabbit Melts Seamlessly into Obsidian -->
+    <linearGradient id="rabbitFadeGrad" x1="0" y1="490" x2="0" y2="632" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="58%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="rabbitFadeMask">
+      <rect x="0" y="0" width="680" height="680" fill="url(#rabbitFadeGrad)"/>
+    </mask>
+
+    <clipPath id="bodyClip">
+      <path d="M 206 396 C 168 454, 156 544, 186 652 C 236 706, 392 714, 526 678 C 592 646, 608 548, 568 456 C 524 376, 446 336, 362 330 C 292 334, 242 356, 206 396 Z"/>
+    </clipPath>
+    <clipPath id="headClip">
+      <path d="M 356 224 C 300 212, 244 230, 202 266 C 164 298, 134 330, 132 358 C 132 386, 164 408, 214 412 C 294 420, 368 392, 396 330 C 412 282, 394 238, 356 224 Z"/>
+    </clipPath>
+    <clipPath id="backEarClip">
+      <path d="M 294 244 C 274 178, 244 108, 228 64 C 220 40, 242 30, 262 48 C 292 86, 318 152, 334 232 C 322 246, 306 250, 294 244 Z"/>
+    </clipPath>
+    <clipPath id="frontEarClip">
+      <path d="M 346 256 C 362 186, 398 108, 434 58 C 456 30, 486 36, 486 68 C 478 138, 442 214, 390 276 C 372 280, 354 272, 346 256 Z"/>
+    </clipPath>
+
     <pattern id="microGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.03" stroke-width="1"/>
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.028" stroke-width="1"/>
     </pattern>
     <clipPath id="cardClip">
       <rect x="1" y="1" width="1198" height="358" rx="18"/>
     </clipPath>
     <filter id="redGlow" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="rimBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -53,70 +161,168 @@
     <!-- Subtle Editorial Watermark -->
     <text x="600" y="295" text-anchor="middle"
       font-family="Impact, 'Arial Narrow', 'Franklin Gothic Heavy', sans-serif"
-      font-size="290" letter-spacing="10" fill="#160103" fill-opacity="0.45">REDGIT</text>
+      font-size="290" letter-spacing="10" fill="#160103" fill-opacity="0.42">REDGIT</text>
 
-    <!-- Bottom Obsidian Fade -->
-    <rect x="0" y="250" width="1200" height="110" fill="url(#bottomFade)"/>
+    <!-- Soft Atmospheric Glow Behind Agouti Rabbit -->
+    <ellipse cx="964" cy="212" rx="210" ry="165" fill="url(#rabbitHalo)"/>
 
-    <!-- Decorative Right Radar / Telemetry Emblem -->
-    <g transform="translate(948, 184)">
-      <circle cx="0" cy="0" r="158" fill="url(#orbGlow)"/>
-      <circle cx="0" cy="0" r="134" fill="none" stroke="#EF4444" stroke-opacity="0.16" stroke-width="1"/>
-      <circle cx="0" cy="0" r="102" fill="none" stroke="#EF4444" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="5 6"/>
-      <circle cx="0" cy="0" r="70" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
-      <circle cx="0" cy="0" r="38" fill="#120709" fill-opacity="0.88" stroke="#EF4444" stroke-opacity="0.55" stroke-width="1.5"/>
+    <!-- Stylized Vector Wild Agouti Rabbit Mascot (inspired by WildAgoutiRabbit) -->
+    <g transform="translate(792, 46) scale(0.49)" mask="url(#rabbitFadeMask)">
+      <!-- Subtle ground studio shadow -->
+      <ellipse cx="385" cy="520" rx="210" ry="110" fill="#0E0103" fill-opacity="0.48"/>
 
-      <!-- Crisp Terminal / Bundle Glyphs inside Right Console Card -->
-      <line x1="-148" y1="0" x2="-122" y2="0" stroke="#EF4444" stroke-opacity="0.4" stroke-width="1"/>
-      <line x1="122" y1="0" x2="148" y2="0" stroke="#EF4444" stroke-opacity="0.4" stroke-width="1"/>
-      <line x1="0" y1="-148" x2="0" y2="-122" stroke="#EF4444" stroke-opacity="0.4" stroke-width="1"/>
-      <line x1="0" y1="122" x2="0" y2="148" stroke="#EF4444" stroke-opacity="0.4" stroke-width="1"/>
-
-      <!-- Center diamond mark -->
-      <polygon points="0,-13 13,0 0,13 -13,0" fill="#EF4444" filter="url(#redGlow)"/>
-      <polygon points="0,-5 5,0 0,5 -5,0" fill="#0A0607"/>
-
-      <!-- Floating Spec Callout Chips around Emblem -->
-      <g transform="translate(-142, -96)">
-        <rect x="0" y="0" width="128" height="28" rx="6" fill="#0E0709" fill-opacity="0.92" stroke="#35181C" stroke-width="1"/>
-        <circle cx="13" cy="14" r="3.5" fill="#4ADE80"/>
-        <text x="25" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#F6EFE4" letter-spacing="0.6">ETAG 304 HIT</text>
+      <!-- 1. Back Ear (Left Upright V-Angled Wild Ear) -->
+      <g>
+        <path d="M 294 244 C 274 178, 244 108, 228 64 C 220 40, 242 30, 262 48 C 292 86, 318 152, 334 232 C 322 246, 306 250, 294 244 Z" fill="url(#backEarGrad)"/>
+        <g clip-path="url(#backEarClip)">
+          <ellipse cx="240" cy="48" rx="46" ry="38" fill="#18110F" fill-opacity="0.88"/>
+          <path d="M 232 68 C 250 116, 274 176, 296 238" fill="none" stroke="#EBE0CE" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round"/>
+          <!-- Crisp directional fur highlights -->
+          <path d="M 262 118 L 254 96 M 280 144 L 270 118 M 292 178 L 284 152 M 308 198 L 299 172" fill="none" stroke="#D2C0AA" stroke-opacity="0.34" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <!-- Subtle outer rim light on back ear -->
+        <path d="M 262 48 C 292 86, 318 152, 334 232" fill="none" stroke="#EF4444" stroke-opacity="0.42" stroke-width="3" stroke-linecap="round"/>
       </g>
-      <g transform="translate(26, -74)">
-        <rect x="0" y="0" width="128" height="28" rx="6" fill="#0E0709" fill-opacity="0.92" stroke="#35181C" stroke-width="1"/>
-        <circle cx="13" cy="14" r="3.5" fill="#EF4444"/>
-        <text x="25" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#FCA5A5" letter-spacing="0.6">SECRETS SCRUB</text>
+
+      <!-- 2. Body (Plump Sitting Wild Agouti Torso) -->
+      <g>
+        <path d="M 206 396 C 168 454, 156 544, 186 652 C 236 706, 392 714, 526 678 C 592 646, 608 548, 568 456 C 524 376, 446 336, 362 330 C 292 334, 242 356, 206 396 Z" fill="url(#bodyFur)"/>
+        <g clip-path="url(#bodyClip)">
+          <!-- Warm russet nape & creamy belly shading -->
+          <ellipse cx="422" cy="378" rx="96" ry="72" fill="url(#napeWarm)"/>
+          <ellipse cx="276" cy="560" rx="140" ry="135" fill="url(#bellyCream)"/>
+          <!-- Chin ambient occlusion shadow -->
+          <ellipse cx="274" cy="422" rx="96" ry="48" fill="#180F0C" fill-opacity="0.62"/>
+          <!-- Soft curved agouti fur-tuft strokes -->
+          <g fill="none" stroke-linecap="round">
+            <path d="M 380 398 Q 402 414 416 436 M 426 392 Q 448 410 464 434 M 462 412 Q 486 434 504 460 M 356 446 Q 378 468 394 494 M 412 456 Q 434 480 452 508 M 486 468 Q 510 494 526 522 M 454 510 Q 478 538 494 568" stroke="#C8B29A" stroke-opacity="0.28" stroke-width="2.6"/>
+            <path d="M 398 426 Q 420 444 434 468 M 446 432 Q 472 454 490 480 M 506 488 Q 528 516 544 548 M 342 478 Q 362 504 374 532" stroke="#221712" stroke-opacity="0.32" stroke-width="2.4"/>
+            <path d="M 224 448 Q 218 480 220 512 M 252 466 Q 248 498 252 530 M 200 494 Q 194 528 198 560 M 278 498 Q 274 532 278 564" stroke="#EFE4D6" stroke-opacity="0.36" stroke-width="2.4"/>
+          </g>
+        </g>
+        <!-- Signature Crimson Rim-Light Glow along Back & Haunch -->
+        <path d="M 418 340 C 482 358, 536 398, 568 456 C 594 508, 600 568, 584 624" fill="none" stroke="url(#crimsonRim)" stroke-width="6" stroke-linecap="round" filter="url(#rimBlur)"/>
+        <path d="M 426 344 C 484 362, 534 402, 564 456 C 588 504, 594 560, 580 612" fill="none" stroke="#FCA5A5" stroke-opacity="0.52" stroke-width="1.8" stroke-linecap="round"/>
       </g>
-      <g transform="translate(-134, 68)">
-        <rect x="0" y="0" width="136" height="28" rx="6" fill="#0E0709" fill-opacity="0.92" stroke="#35181C" stroke-width="1"/>
-        <circle cx="13" cy="14" r="3.5" fill="#FDE68A"/>
-        <text x="25" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#FDE68A" letter-spacing="0.6">CODE SKELETONS</text>
+
+      <!-- 3. Head (Authentic 3/4 Sitting Profile, Plump Cheeks & Ruff) -->
+      <g>
+        <path d="M 356 224 C 300 212, 244 230, 202 266 C 164 298, 134 330, 132 358 C 132 386, 164 408, 214 412 C 294 420, 368 392, 396 330 C 412 282, 394 238, 356 224 Z" fill="url(#headFur)"/>
+        <g clip-path="url(#headClip)">
+          <!-- Bridge of nose warmth & soft ivory chin -->
+          <ellipse cx="196" cy="316" rx="72" ry="54" fill="url(#muzzleWarm)"/>
+          <ellipse cx="222" cy="396" rx="88" ry="44" fill="url(#chinCream)"/>
+          <!-- Pale periocular eye ring -->
+          <circle cx="256" cy="298" r="38" fill="url(#eyeRing)"/>
+          <!-- Subtle cheek depth shadow -->
+          <ellipse cx="348" cy="366" rx="64" ry="52" fill="#1C120E" fill-opacity="0.45"/>
+          <!-- Delicate curved cheek & forehead agouti fur strokes -->
+          <g fill="none" stroke-linecap="round">
+            <path d="M 294 242 Q 316 250 336 266 M 304 268 Q 330 282 348 302 M 298 318 Q 324 334 344 358 M 272 346 Q 294 366 312 388" stroke="#CEB89E" stroke-opacity="0.34" stroke-width="2.2"/>
+            <path d="M 218 256 Q 242 246 270 244 M 184 288 Q 204 274 226 268 M 326 292 Q 350 310 364 334" stroke="#221712" stroke-opacity="0.28" stroke-width="2"/>
+            <path d="M 164 384 Q 186 394 214 398 M 192 396 Q 220 404 252 404" stroke="#F6EFE4" stroke-opacity="0.42" stroke-width="2"/>
+          </g>
+        </g>
+        <!-- Crisp crimson rim trace on back of skull -->
+        <path d="M 356 224 C 394 238, 412 282, 396 330" fill="none" stroke="#EF4444" stroke-opacity="0.48" stroke-width="3.2" stroke-linecap="round"/>
+
+        <!-- Glossy Alert Lagomorph Eye -->
+        <g>
+          <path d="M 234.5 300.5 C 246 278.5, 266 278.5, 277.5 297 C 266 316.5, 246 316.5, 234.5 300.5 Z" fill="#0B0605"/>
+          <circle cx="256" cy="298" r="17.2" fill="url(#eyeIris)"/>
+          <circle cx="255" cy="298" r="9.4" fill="#030101"/>
+          <!-- Curved studio softbox catchlight -->
+          <path d="M 245 290.5 Q 250.5 285.5 256.5 289.5 Q 251.5 292.5 245 290.5 Z" fill="#F8F5FF" fill-opacity="0.94"/>
+          <circle cx="262.4" cy="295.4" r="1.7" fill="#FFF8F0" fill-opacity="0.68"/>
+          <path d="M 242 309 Q 256 314.5 270 308.5" fill="none" stroke="#FFE8E0" stroke-opacity="0.44" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Upper lash line -->
+          <path d="M 234.5 300.5 C 246 278.5, 266 278.5, 277.5 297" fill="none" stroke="#120A08" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+
+        <!-- Velvety Dusty-Rose Nose & Y-Cleft Crease -->
+        <path d="M 136 354 Q 147 351 156 356 Q 149 364 138 361 Z" fill="#8C5A52"/>
+        <path d="M 139 357 Q 145 361 153 357 M 145 360.5 L 147 372 Q 155 377 165 374" fill="none" stroke="#2A1412" stroke-opacity="0.88" stroke-width="1.9" stroke-linecap="round"/>
+
+        <!-- Fine Tapered Translucent Whiskers -->
+        <g fill="none" stroke-linecap="round">
+          <path d="M 148 358 Q 96 346 44 334" stroke="url(#whiskerFadeL)" stroke-width="1.4"/>
+          <path d="M 150 362 Q 90 357 30 352" stroke="url(#whiskerFadeL)" stroke-width="1.55"/>
+          <path d="M 152 366 Q 90 368 27 370" stroke="url(#whiskerFadeL)" stroke-width="1.55"/>
+          <path d="M 154 370 Q 97 379 40 388" stroke="url(#whiskerFadeL)" stroke-width="1.4"/>
+          <path d="M 156 374 Q 106 389 56 404" stroke="url(#whiskerFadeL)" stroke-width="1.2"/>
+          <path d="M 164 364 Q 116 356 68 348" stroke="url(#whiskerFadeL)" stroke-width="1.15"/>
+          <path d="M 194 368 Q 237 381 280 394" stroke="url(#whiskerFadeR)" stroke-width="1.2"/>
+          <path d="M 198 372 Q 247 391 296 410" stroke="url(#whiskerFadeR)" stroke-width="1.25"/>
+          <path d="M 190 374 Q 229 397 268 420" stroke="url(#whiskerFadeR)" stroke-width="1.1"/>
+          <path d="M 246 268 Q 225 257 204 246 M 252 266 Q 235 252 218 238 M 258 268 Q 245 253 232 238" stroke="#F8F2EA" stroke-opacity="0.46" stroke-width="1.1"/>
+        </g>
+        <!-- Whisker follicle dots -->
+        <g fill="#261812" fill-opacity="0.52">
+          <circle cx="148" cy="358" r="1.4"/>
+          <circle cx="150" cy="362" r="1.4"/>
+          <circle cx="152" cy="366" r="1.4"/>
+          <circle cx="154" cy="370" r="1.4"/>
+        </g>
       </g>
-      <g transform="translate(22, 82)">
-        <rect x="0" y="0" width="122" height="28" rx="6" fill="#0E0709" fill-opacity="0.92" stroke="#35181C" stroke-width="1"/>
-        <circle cx="13" cy="14" r="3.5" fill="#4ADE80"/>
-        <text x="25" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#BBF7D0" letter-spacing="0.6">.MD / .TXT OUT</text>
+
+      <!-- 4. Front Ear (Right Upright V-Angled Wild Ear — Peach Inner, Charcoal Tip) -->
+      <g>
+        <path d="M 346 256 C 362 186, 398 108, 434 58 C 456 30, 486 36, 486 68 C 478 138, 442 214, 390 276 C 372 280, 354 272, 346 256 Z" fill="url(#frontEarGrad)"/>
+        <g clip-path="url(#frontEarClip)">
+          <!-- Warm dusty-peach inner ear concavity -->
+          <path d="M 366 254 C 384 190, 418 118, 462 66 C 462 132, 430 202, 386 264 Z" fill="url(#innerEarGrad)"/>
+          <!-- Subtle inner vein accent -->
+          <path d="M 384 240 C 408 182, 434 126, 456 80" fill="none" stroke="#E1605C" stroke-opacity="0.28" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Bright ivory leading rim highlight -->
+          <path d="M 352 246 C 368 182, 402 108, 438 60" fill="none" stroke="#ECE2D2" stroke-opacity="0.72" stroke-width="6.5" stroke-linecap="round"/>
+          <!-- Dark charcoal wild-rabbit ear tip -->
+          <ellipse cx="468" cy="48" rx="46" ry="40" fill="#18110F" fill-opacity="0.9"/>
+        </g>
+        <!-- Signature Crimson Rim Light along Rear Ear Edge -->
+        <path d="M 482 54 C 488 92, 466 168, 406 256" fill="none" stroke="url(#crimsonRim)" stroke-width="4.5" stroke-linecap="round" filter="url(#rimBlur)"/>
+        <path d="M 482 62 C 484 102, 462 174, 406 254" fill="none" stroke="#FCA5A5" stroke-opacity="0.5" stroke-width="1.4" stroke-linecap="round"/>
       </g>
     </g>
 
+    <!-- Bottom Obsidian Fade (keeps footer strip razor-crisp) -->
+    <rect x="0" y="254" width="1200" height="106" fill="url(#bottomFade)"/>
+
+    <!-- Floating Telemetry Pills (cleanly framing rabbit with generous gaps from left copy) -->
+    <g transform="translate(692, 86)">
+      <rect x="0" y="0" width="116" height="24" rx="6" fill="#0E0709" fill-opacity="0.92" stroke="#35181C" stroke-width="1"/>
+      <circle cx="12" cy="12" r="3" fill="#4ADE80"/>
+      <text x="23" y="15.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#F6EFE4" letter-spacing="0.6">ETAG 304 HIT</text>
+    </g>
+    <g transform="translate(1046, 108)">
+      <rect x="0" y="0" width="122" height="24" rx="6" fill="#0E0709" fill-opacity="0.92" stroke="#35181C" stroke-width="1"/>
+      <circle cx="12" cy="12" r="3" fill="#EF4444"/>
+      <text x="23" y="15.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#FCA5A5" letter-spacing="0.5">SECRETS SCRUB</text>
+    </g>
+    <g transform="translate(664, 248)">
+      <rect x="0" y="0" width="126" height="24" rx="6" fill="#0E0709" fill-opacity="0.92" stroke="#35181C" stroke-width="1"/>
+      <circle cx="12" cy="12" r="3" fill="#FDE68A"/>
+      <text x="23" y="15.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#FDE68A" letter-spacing="0.5">CODE SKELETONS</text>
+    </g>
+    <g transform="translate(1058, 186)">
+      <rect x="0" y="0" width="118" height="24" rx="6" fill="#0E0709" fill-opacity="0.92" stroke="#35181C" stroke-width="1"/>
+      <circle cx="12" cy="12" r="3" fill="#4ADE80"/>
+      <text x="23" y="15.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#BBF7D0" letter-spacing="0.5">.MD / .TXT OUT</text>
+    </g>
+
     <!-- Corner Telemetry Pills -->
-    <!-- Top-Left: Zero Auth -->
     <g transform="translate(46, 26)">
       <rect x="0" y="0" width="106" height="24" rx="12" fill="#120B0D" fill-opacity="0.92" stroke="#EF4444" stroke-opacity="0.38" stroke-width="1"/>
       <circle cx="14" cy="12" r="3" fill="#4ADE80"/>
       <text x="24" y="15.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#F6EFE4" letter-spacing="1.2">ZERO AUTH</text>
     </g>
-    <!-- Top-Left Adjacent: 60 req/hr -->
     <g transform="translate(162, 26)">
       <rect x="0" y="0" width="176" height="24" rx="12" fill="#120B0D" fill-opacity="0.92" stroke="#281115" stroke-width="1"/>
       <text x="88" y="15.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#A28F93" letter-spacing="0.9">60 REQ/HR ETAG CACHED</text>
     </g>
-    <!-- Top-Right: 100% Client-Side -->
     <g transform="translate(924, 26)">
       <rect x="0" y="0" width="150" height="24" rx="12" fill="#120B0D" fill-opacity="0.92" stroke="#EF4444" stroke-opacity="0.34" stroke-width="1"/>
       <text x="75" y="15.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#FCA5A5" letter-spacing="1">100% CLIENT-SIDE</text>
     </g>
-    <!-- Top-Right Edge: v1.0.0 -->
     <g transform="translate(1084, 26)">
       <rect x="0" y="0" width="70" height="24" rx="12" fill="#1D0A0D" fill-opacity="0.95" stroke="#EF4444" stroke-opacity="0.55" stroke-width="1"/>
       <text x="35" y="15.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#FFFFFF" letter-spacing="0.8">v1.0.0</text>
@@ -138,13 +344,16 @@
     </g>
 
     <!-- Editorial Italic Tagline -->
-    <text x="48" y="242" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="22" fill="#F6D8B8">
-      Zero server. Zero tokens. Zero LLM middleman. Pure signal on your silicon.
+    <text x="48" y="238" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="21" fill="#F6D8B8">
+      Zero server. Zero tokens. Zero LLM middleman.
     </text>
 
-    <!-- Supporting One-Liner -->
-    <text x="48" y="276" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#C9B8BC">
-      Sweep any public GitHub profile or repository in your browser — file trees, manifests, code skeletons, and secret scrubbing in ms.
+    <!-- Wrapped Two-Line Supporting Copy (clears CODE SKELETONS pill with generous room) -->
+    <text x="48" y="266" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#C9B8BC">
+      Sweep any public GitHub profile or repository directly in your browser.
+    </text>
+    <text x="48" y="286" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#A28F93">
+      File trees, manifests, code skeletons, and secret scrubbing — in milliseconds.
     </text>
 
     <!-- Bottom Hairline Strip -->
