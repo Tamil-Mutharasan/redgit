@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" width="1200" height="200" role="img" aria-label="Replace github.com with redgit.vercel.app in any public GitHub URL to pre-fill and preview quota.">
+  <defs>
+    <radialGradient id="swapGlow" cx="50%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#7E070D" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#0A0607" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="swapBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#281115"/>
+      <stop offset="50%" stop-color="#EF4444" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#EF4444" stop-opacity="0.45"/>
+    </linearGradient>
+    <filter id="glowRed" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background Card -->
+  <rect x="1" y="1" width="1198" height="198" rx="16" fill="#0A0607" stroke="url(#swapBorder)" stroke-width="1.5"/>
+  <rect x="2" y="2" width="1196" height="196" rx="15" fill="url(#swapGlow)"/>
+
+  <!-- Header Label -->
+  <text x="600" y="38" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#EF4444" letter-spacing="2.4">INSTANT URL-SWAP DEEP LINKING</text>
+
+  <!-- Left Address Bar (GitHub) -->
+  <g transform="translate(46, 62)">
+    <rect x="0" y="0" width="496" height="70" rx="12" fill="#120B0D" stroke="#2D1A1E" stroke-width="1.2"/>
+    <!-- Window Dots -->
+    <circle cx="22" cy="18" r="3.5" fill="#3B2428"/>
+    <circle cx="35" cy="18" r="3.5" fill="#3B2428"/>
+    <circle cx="48" cy="18" r="3.5" fill="#3B2428"/>
+    <text x="476" y="21" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#7D6468" letter-spacing="1">BEFORE</text>
+
+    <!-- URL Text -->
+    <rect x="16" y="32" width="464" height="28" rx="6" fill="#090506" stroke="#241317" stroke-width="1"/>
+    <text x="28" y="50.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5">
+      <tspan fill="#6E5B5F">https://</tspan><tspan fill="#A28F93" text-decoration="line-through">github.com</tspan><tspan fill="#D4C5C8">/Tamil-Mutharasan/Kryon</tspan>
+    </text>
+  </g>
+
+  <!-- Center Crimson Swap Arrow -->
+  <g transform="translate(600, 97)">
+    <line x1="-54" y1="0" x2="-24" y2="0" stroke="#EF4444" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="3 4"/>
+    <line x1="24" y1="0" x2="54" y2="0" stroke="#EF4444" stroke-opacity="0.85" stroke-width="2"/>
+    <circle cx="0" cy="0" r="24" fill="#1D070A" stroke="#EF4444" stroke-width="1.8" filter="url(#glowRed)"/>
+    <path d="M -8 0 L 7 0 M 2 -6 L 8 0 L 2 6" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="0" y="42" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FCA5A5" letter-spacing="1.6">SWAP</text>
+  </g>
+
+  <!-- Right Address Bar (redgit) -->
+  <g transform="translate(658, 62)">
+    <rect x="0" y="0" width="496" height="70" rx="12" fill="#14090B" stroke="#EF4444" stroke-opacity="0.65" stroke-width="1.4"/>
+    <!-- Window Dots -->
+    <circle cx="22" cy="18" r="3.5" fill="#EF4444"/>
+    <circle cx="35" cy="18" r="3.5" fill="#FDE68A" fill-opacity="0.65"/>
+    <circle cx="48" cy="18" r="3.5" fill="#4ADE80" fill-opacity="0.75"/>
+    <text x="476" y="21" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FCA5A5" letter-spacing="1">AFTER · AUTO-FILLED</text>
+
+    <!-- URL Text -->
+    <rect x="16" y="32" width="464" height="28" rx="6" fill="#090506" stroke="#EF4444" stroke-opacity="0.32" stroke-width="1"/>
+    <text x="28" y="50.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
+      <tspan fill="#7D6468">https://</tspan><tspan fill="#EF4444" font-weight="700" filter="url(#glowRed)">redgit.vercel.app</tspan><tspan fill="#FFFFFF">/Tamil-Mutharasan/Kryon</tspan>
+    </text>
+  </g>
+
+  <!-- Footer Note -->
+  <text x="600" y="168" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#A28F93">
+    Strips <tspan fill="#F6EFE4">.git</tspan>, <tspan fill="#F6EFE4">/tree/...</tspan>, <tspan fill="#F6EFE4">/blob/...</tspan>, <tspan fill="#F6EFE4">/issues</tspan>, and <tspan fill="#F6EFE4">/pulls</tspan> automatically  ·  Shows Quota Predictor before you click <tspan fill="#EF4444" font-weight="700">SCAN</tspan>
+  </text>
+</svg>
