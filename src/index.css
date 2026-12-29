@@ -1310,33 +1310,373 @@ body,
   100% { opacity: 0; transform: translate3d(0, -24px, 0) scale(0.94) rotate(-2deg); }
 }
 
+/* ---------- 4. RESPONSIVE BREAKPOINTS (1280px+ / 1440px / 1920px UNTOUCHED) ---------- */
+
+/* Landscape tablet / small laptop (e.g., 1024×768) */
+@media (max-width: 1120px) {
+  .rg-tagline { display: none; }
+  .rg-hero-left {
+    margin-left: clamp(4px, 1.5vw, 24px);
+    max-width: clamp(420px, 46vw, 540px);
+    padding: 20px 12px 44px 0;
+  }
+  .rg-display { font-size: clamp(3.6rem, 7.6vw, 6.2rem); }
+  .rg-hero-right { margin-left: -4vw; }
+  .hare-hero-slot { width: min(100%, calc((100vh - 58px) * 0.96)); }
+  .rg-rage-banner {
+    left: 50%;
+    top: 18%;
+    width: min(360px, 42vw);
+  }
+}
+
+/* Clip horizontal overflow on tablet/mobile without breaking sticky header */
+@media (max-width: 1024px) {
+  html,
+  body,
+  #root,
+  .rg-root {
+    overflow-x: clip;
+  }
+  .rg-panel,
+  .rg-workspace,
+  .rg-hero-grid,
+  .rg-hero-left {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+/* Short laptop viewports (e.g., 1280×720) */
+@media (max-height: 720px) and (min-width: 961px) {
+  .rg-hero-left { padding: 18px 16px 32px 0; }
+  .rg-display {
+    font-size: clamp(3.8rem, 7.6vw, 6.4rem);
+    margin-bottom: 12px;
+  }
+  .rg-lead {
+    font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+    margin-bottom: 6px;
+  }
+  .rg-desc {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+  .rg-console { padding: 13px; }
+  .hare-hero-slot { width: min(100%, calc((100vh - 58px) * 1.02)); }
+  .rg-rage-banner {
+    top: 24%;
+    padding: 12px 16px;
+  }
+  .rg-rage-title { font-size: clamp(2.1rem, 3.8vw, 3.4rem); }
+}
+
+/* Tablet portrait (e.g., 768×1024) & below */
 @media (max-width: 960px) {
   .rg-hero-grid { grid-template-columns: 1fr; }
   .rg-hero-left {
+    width: 100%;
     max-width: 100%;
     margin-left: 0;
-    padding: 24px 0 12px 0;
+    padding: 28px 0 10px 0;
+  }
+  .rg-console { max-width: 100%; }
+  .rg-display {
+    font-size: clamp(3.2rem, 11vw, 5.8rem);
+    line-height: 0.89;
+  }
+  .rg-desc {
+    max-width: 100%;
+    margin-bottom: 22px;
   }
   .rg-rage-banner {
     left: 50%;
-    top: 34%;
+    top: clamp(92px, 16vh, 148px);
     max-width: 92vw;
-    width: 92vw;
+    width: min(92vw, 440px);
     transform-origin: center center;
     animation: rgRageBannerFlowMobile 3300ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   .rg-hero-right {
     justify-content: center;
     min-height: auto;
-    margin-left: 0;
-    margin-right: 0;
-    margin-bottom: 0;
+    margin: 4px 0 -10px;
   }
-  .hare-hero-slot { width: min(94vw, 560px); aspect-ratio: 1 / 1; }
+  .hare-hero-slot { width: min(82vw, 460px); aspect-ratio: 1 / 1; }
   .hare-canvas { object-position: center bottom; }
+  .hare-status-pill {
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .hare-tada-pop {
+    top: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
   .rg-side-rail { display: none; }
   .rg-tagline { display: none; }
   .rg-demo-btn { margin-left: 0; }
+  .rg-workspace { padding: 22px var(--edge) 48px; }
+  .rg-repo-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  }
+  .rg-terminal-body { overflow-x: auto; }
+  .rg-log-line { overflow-wrap: anywhere; }
+  .rg-output {
+    min-height: 360px;
+    overflow-x: auto;
+  }
+}
+
+/* Mobile phones (360px–640px, e.g., 390×844) */
+@media (max-width: 640px) {
+  :root { --edge: 16px; }
+
+  .rg-header {
+    height: auto;
+    min-height: 54px;
+    padding: 10px 16px;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+  }
+  .rg-header-left {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .rg-wordmark { font-size: 1.38rem; }
+  .rg-header-right {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+    min-width: 0;
+  }
+  .rg-pill {
+    font-size: 0.65rem;
+    padding: 4px 8px;
+    white-space: nowrap;
+  }
+  .rg-wasm { display: none; }
+  .rg-sound-btn {
+    font-size: 0.64rem;
+    padding: 5px 10px;
+    min-height: 30px;
+    white-space: nowrap;
+  }
+
+  .rg-hero {
+    min-height: auto;
+    padding: 0 16px;
+  }
+  .rg-hero-left { padding: 20px 0 8px; }
+  .rg-display {
+    font-size: clamp(2.85rem, 15.5vw, 4.4rem);
+    margin-bottom: 12px;
+    line-height: 0.88;
+  }
+  .rg-lead {
+    font-size: clamp(1.06rem, 4.6vw, 1.35rem);
+    margin-bottom: 8px;
+  }
+  .rg-desc {
+    font-size: 0.88rem;
+    line-height: 1.54;
+    margin-bottom: 18px;
+  }
+
+  .rg-console {
+    padding: 12px;
+    border-radius: 11px;
+  }
+  .rg-input-row {
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .rg-input-row input {
+    width: 100%;
+    min-height: 44px;
+    font-size: 0.86rem;
+    padding: 10px 12px;
+  }
+  .rg-btn-scan {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 0.82rem;
+  }
+  .rg-controls-row { gap: 8px; }
+  .rg-segmented {
+    width: 100%;
+    min-height: 40px;
+  }
+  .rg-seg-btn {
+    font-size: 0.7rem;
+    padding: 9px 0;
+  }
+  .rg-check {
+    min-height: 38px;
+    padding: 0 4px;
+    font-size: 0.78rem;
+  }
+  .rg-demo-btn {
+    margin-left: auto;
+    min-height: 38px;
+    padding: 8px 12px;
+    font-size: 0.72rem;
+  }
+  .rg-predictor {
+    padding: 8px 10px;
+    font-size: 0.68rem;
+    gap: 5px 6px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .rg-pred-main,
+  .rg-pred-detail {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .rg-hero-right {
+    margin: -6px -16px -6px;
+    opacity: 0.92;
+  }
+  .hare-hero-slot {
+    width: min(84vw, 310px);
+    aspect-ratio: 1 / 1;
+  }
+  .hare-status-pill {
+    top: 8px;
+    font-size: 0.62rem;
+    padding: 4px 10px;
+  }
+  .hare-dock-wrapper.phase-corner .hare-status-pill,
+  .hare-dock-wrapper.phase-jumping-out .hare-status-pill,
+  .hare-dock-wrapper.phase-jumping-back .hare-status-pill {
+    top: 4%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.58rem;
+    padding: 4px 8px;
+  }
+
+  .rg-rage-banner {
+    top: clamp(92px, 18vh, 132px);
+    width: calc(100vw - 24px);
+    max-width: 360px;
+    padding: 14px;
+  }
+  .rg-rage-kicker {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+  }
+  .rg-rage-title { font-size: clamp(2.15rem, 11vw, 3rem); }
+  .rg-rage-timer-row {
+    margin-top: 10px;
+    padding: 6px 12px;
+    gap: 8px;
+  }
+  .rg-rage-timer-label {
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+  }
+  .rg-rage-timer-clock { font-size: 1.35rem; }
+  .rg-rage-sub { font-size: 0.64rem; }
+
+  .rg-workspace { padding: 18px 16px 40px; }
+  .rg-panel {
+    padding: 14px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+  }
+  .rg-panel-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .rg-panel-head h2 {
+    font-size: 1.12rem;
+    overflow-wrap: anywhere;
+  }
+  .rg-btn-row {
+    width: 100%;
+    gap: 6px;
+  }
+  .rg-btn-row .rg-btn-ghost,
+  .rg-btn-row .rg-btn-red {
+    flex: 1 1 auto;
+    min-height: 40px;
+    text-align: center;
+  }
+  .rg-select {
+    width: 100%;
+    flex: 1 1 100%;
+    min-height: 40px;
+    font-size: 0.8rem;
+  }
+  .rg-cost-strip {
+    padding: 9px 10px;
+    font-size: 0.69rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .rg-cost-actions { width: 100%; }
+  .rg-cost-btn {
+    flex: 1 1 auto;
+    min-height: 36px;
+    text-align: center;
+  }
+  .rg-repo-grid {
+    grid-template-columns: 1fr;
+    max-height: 260px;
+  }
+  .rg-terminal-bar {
+    padding: 8px 12px;
+    font-size: 0.66rem;
+  }
+  .rg-terminal-body {
+    padding: 10px 12px;
+    font-size: 0.7rem;
+    max-height: 180px;
+  }
+  .rg-output {
+    min-height: 280px;
+    padding: 12px;
+    font-size: 0.74rem;
+  }
+  .rg-footer {
+    padding: 20px 16px 32px;
+    gap: 8px;
+  }
+  .rg-footer-meta {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    gap: 6px;
+  }
+  .rg-footer-credit { font-size: 0.7rem; }
+}
+
+/* Ultra-narrow phones (360px) */
+@media (max-width: 380px) {
+  .rg-header { padding: 8px 12px; }
+  .rg-pill {
+    font-size: 0.61rem;
+    padding: 3px 7px;
+  }
+  .rg-sound-btn {
+    font-size: 0.6rem;
+    padding: 4px 8px;
+  }
+  .rg-hero { padding: 0 12px; }
+  .rg-workspace { padding: 14px 12px 34px; }
+  .rg-demo-btn {
+    width: 100%;
+    margin-left: 0;
+  }
 }
 
 @keyframes rgRageBannerFlowMobile {
