@@ -98,6 +98,7 @@ const API = "https://api.github.com";
 const RAW = "https://raw.githubusercontent.com";
 const CONCURRENCY = 5;
 const FRESH_TTL_MS = 5 * 60 * 1000;
+const PREVIEW_MAX_CHARS = 250_000;
 const QUOTA_STORAGE_KEY = "redgit_quota_v1";
 const ETAG_PREFIX = "redgit_etag_v1:";
 
@@ -305,11 +306,20 @@ function formatCountdown(ms: number): string {
   return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
 }
 
-/** Reliable clipboard copy with synchronous execCommand fallback for sandboxed iframes */
+/** Reliable clipboard copy preferring modern async Clipboard API for full untruncated payloads */
 async function copyTextToClipboard(
   text: string,
   fallbackTextarea?: HTMLTextAreaElement | null
 ): Promise<boolean> {
+  if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // fall through to synchronous execCommand fallback (e.g., sandboxed iframes / older browsers)
+    }
+  }
+
   if (typeof document !== "undefined") {
     let temp: HTMLTextAreaElement | null = null;
     const prevActive = document.activeElement as HTMLElement | null;
@@ -340,7 +350,7 @@ async function copyTextToClipboard(
         return true;
       }
     } catch {
-      // fall through to async Clipboard API
+      // fall through to manual selection fallback
     } finally {
       if (temp && temp.parentNode) temp.parentNode.removeChild(temp);
       try {
@@ -354,20 +364,11 @@ async function copyTextToClipboard(
     }
   }
 
-  if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      // fall through to manual selection fallback
-    }
-  }
-
   if (fallbackTextarea) {
     try {
       fallbackTextarea.focus({ preventScroll: true });
       fallbackTextarea.select();
-      fallbackTextarea.setSelectionRange(0, text.length);
+      fallbackTextarea.setSelectionRange(0, fallbackTextarea.value.length);
     } catch {
       // ignore selection errors
     }
@@ -475,7 +476,7 @@ function redactSecrets(text: string): { clean: string; count: number } {
   return { clean, count };
 }
 
-function cleanReadmeAllowlist(raw: string, maxChars: number): string {
+function cleanReadmeAllowlist(raw: string): string {
   const noComments = raw
     .replace(HTML_COMMENT_RE, "")
     .replace(IMG_TAG_RE, "")
@@ -494,7 +495,7 @@ function cleanReadmeAllowlist(raw: string, maxChars: number): string {
     );
   });
 
-  const decoded = processed
+  return processed
     .join("\n")
     .replace(/&nbsp;/g, " ")
     .replace(/&amp;/g, "&")
@@ -504,9 +505,6 @@ function cleanReadmeAllowlist(raw: string, maxChars: number): string {
     .replace(/&#39;|&apos;/g, "'")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
-
-  if (decoded.length <= maxChars) return decoded;
-  return `${decoded.slice(0, maxChars)}\n...[truncated]...`;
 }
 
 function extractSkeletonLines(path: string, content: string, maxLines: number): string[] {
@@ -3458,7 +3456,8 @@ const LogTerminalPanel: React.FC<{ logs: LogEntry[]; mode: DetailMode; isLive: b
 LogTerminalPanel.displayName = "LogTerminalPanel";
 
 interface OutputBundlePanelProps {
-  outputText: string;
+  previewText: string;
+  isPreviewTruncated: boolean;
   stats: BundleStats | null;
   preset: PresetKey;
   copied: boolean;
@@ -3471,7 +3470,8 @@ interface OutputBundlePanelProps {
 
 const OutputBundlePanel: React.FC<OutputBundlePanelProps> = React.memo(
   ({
-    outputText,
+    previewText,
+    isPreviewTruncated,
     stats,
     preset,
     copied,
@@ -3491,6 +3491,9 @@ const OutputBundlePanel: React.FC<OutputBundlePanelProps> = React.memo(
               {stats.charCount.toLocaleString()} chars
               {stats.secretsRedacted > 0
                 ? ` · ${stats.secretsRedacted} secret(s) redacted`
+                : ""}
+              {isPreviewTruncated
+                ? ` · preview capped at ${PREVIEW_MAX_CHARS.toLocaleString()} chars (COPY / .MD / .TXT include full payload)`
                 : ""}
             </p>
           )}
@@ -3534,7 +3537,7 @@ const OutputBundlePanel: React.FC<OutputBundlePanelProps> = React.memo(
       <textarea
         ref={outputRef}
         className="rg-output"
-        value={outputText}
+        value={previewText}
         readOnly
         spellCheck={false}
         aria-label="Extracted Markdown context"
@@ -3580,7 +3583,7 @@ export default function App() {
   const [usingDemo, setUsingDemo] = useState(false);
 
   const [preset, setPreset] = useState<PresetKey>("none");
-  const [outputText, setOutputText] = useState("");
+  const [fullDistilledContext, setFullDistilledContext] = useState("");
   const [stats, setStats] = useState<BundleStats | null>(null);
   const [logs, setLogs] = useState<LogEntry[]>([]);
   const [scanning, setScanning] = useState(false);
@@ -4231,7 +4234,7 @@ export default function App() {
   useEffect(() => {
     if (profile && processedRepos.length > 0) {
       const { markdown, stats: nextStats } = buildMarkdownBundle(profile, processedRepos, preset);
-      setOutputText(markdown);
+      setFullDistilledContext(markdown);
       setStats(nextStats);
     }
   }, [preset, profile, processedRepos]);
@@ -4296,7 +4299,6 @@ export default function App() {
       } else {
         const wantTree = mode !== "minimal";
         const maxSkel = mode === "detailed" ? 8 : mode === "medium" ? 4 : 0;
-        const readmeLimit = mode === "detailed" ? 10000 : mode === "medium" ? 3600 : 1200;
         let nextIdx = 0;
         let doneCount = 0;
 
@@ -4406,7 +4408,7 @@ export default function App() {
               if (rawReadme) {
                 const { clean, count } = redactSecrets(rawReadme);
                 secretsRedacted += count;
-                cleanedReadme = cleanReadmeAllowlist(clean, readmeLimit);
+                cleanedReadme = cleanReadmeAllowlist(clean);
               }
 
               results[idx] = {
@@ -4446,7 +4448,7 @@ export default function App() {
       setProcessedRepos(valid);
       if (valid.length > 0) {
         const { markdown, stats: nextStats } = buildMarkdownBundle(prof, valid, preset);
-        setOutputText(markdown);
+        setFullDistilledContext(markdown);
         setStats(nextStats);
         getAudio().playTaDa();
         setRabbitState("done");
@@ -4482,7 +4484,7 @@ export default function App() {
     setProfile(DEMO_PROFILE);
     setDiscoveredRepos(DEMO_REPOS);
     setLogs([]);
-    setOutputText("");
+    setFullDistilledContext("");
     setStats(null);
 
     pushLog("info", "> demo run: loading Tamil-Mutharasan/Kryon...");
@@ -4515,7 +4517,7 @@ export default function App() {
     setUsingDemo(false);
     setRabbitState("processing");
     launchJumpOut();
-    setOutputText("");
+    setFullDistilledContext("");
     setStats(null);
     setLogs([]);
     setLastSingleRepo(target.repo);
@@ -4647,8 +4649,8 @@ export default function App() {
   );
 
   const handleCopy = useCallback(async () => {
-    if (!outputText) return;
-    const ok = await copyTextToClipboard(outputText, outputRef.current);
+    if (!fullDistilledContext) return;
+    const ok = await copyTextToClipboard(fullDistilledContext, outputRef.current);
     if (copiedTimerRef.current !== null) {
       window.clearTimeout(copiedTimerRef.current);
       copiedTimerRef.current = null;
@@ -4666,13 +4668,13 @@ export default function App() {
       setCopied(false);
       pushLog("warn", "! clipboard blocked by browser — output selected, press Ctrl+C / Cmd+C");
     }
-  }, [outputText, getAudio, setTransientRabbitState, pushLog]);
+  }, [fullDistilledContext, getAudio, setTransientRabbitState, pushLog]);
 
   const downloadFile = useCallback(
     (ext: "md" | "txt") => {
-      if (!outputText) return;
+      if (!fullDistilledContext) return;
       getAudio().playConfirm();
-      const blob = new Blob([outputText], { type: "text/plain;charset=utf-8" });
+      const blob = new Blob([fullDistilledContext], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -4683,7 +4685,16 @@ export default function App() {
       document.body.removeChild(a);
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     },
-    [outputText, profile, getAudio]
+    [fullDistilledContext, profile, getAudio]
+  );
+
+  const isPreviewTruncated = fullDistilledContext.length > PREVIEW_MAX_CHARS;
+  const previewText = useMemo(
+    () =>
+      isPreviewTruncated
+        ? `${fullDistilledContext.slice(0, PREVIEW_MAX_CHARS)}\n\n[...preview truncated for browser responsiveness — COPY, .MD, and .TXT include all ${fullDistilledContext.length.toLocaleString()} chars...]`
+        : fullDistilledContext,
+    [fullDistilledContext, isPreviewTruncated]
   );
 
   const modeIndex = mode === "minimal" ? 0 : mode === "medium" ? 1 : 2;
@@ -4935,9 +4946,10 @@ export default function App() {
           <LogTerminalPanel logs={logs} mode={mode} isLive={scanning || extracting} />
         )}
 
-        {outputText && (
+        {fullDistilledContext && (
           <OutputBundlePanel
-            outputText={outputText}
+            previewText={previewText}
+            isPreviewTruncated={isPreviewTruncated}
             stats={stats}
             preset={preset}
             copied={copied}
